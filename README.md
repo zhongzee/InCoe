@@ -1,11 +1,10 @@
 <!-- PROJECT LOGO -->
 
 <p align="center">
-  <h1 align="center">GeCoin: Geometrically Constrained Knowledge Injection for Vision-Language Models</h1>
+  <h1 align="center">Intrinsic Semantic Consistency Enhancement for Robust Hierarchical Understanding in VLMs</h1>
   <p align="center">
-    <strong>Injection without Distortion: Geometrically Constrained Knowledge Enhancement for Vision-Language Models</strong>
+    <strong>Intrinsic Semantic Consistency Enhancement for Robust Hierarchical Understanding in Vision-Language Models</strong>
   </p>
-  <!-- <h2 align="center">AAAI 2026</h2> -->
   <h3 align="center">
     <a href="#">Paper</a> |
     <a href="#">ArXiv</a> |
@@ -18,22 +17,24 @@
 
 ## Abstract
 
-Vision-Language Models (VLMs) are widely used in tasks like Open-Vocabulary Object Detection and zero-shot Classification, owing to their powerful generalization. However, recent research reveals that VLMs exhibit significant performance instability when tasked with recognizing concepts at varying granularities (*e.g.*, "animal" *vs.* "dog"). Prevailing methods inject external knowledge from Large Language Models, but this unconstrained approach distorts the VLM's inherent hierarchical orthogonal geometry, leading to performance collapse on general concepts. 
+Vision-Language Models (VLMs) have demonstrated powerful generalization in open-vocabulary object detection. However, existing VLMs struggle with robustly recognizing concepts at varying granularities (*e.g.*, "animal" *vs.* "dog"), stemming from their flat, non-hierarchical pre-training objectives. A prevailing paradigm attempts to mitigate this by injecting hierarchical information to expand cross-granularity semantic matching. While effective, our work reveals that this approach often disrupts generalization on coarse-grained concepts and fails to correct the models' inherent pre-training biases.
 
-To address this, we introduce **GeCoin**, an innovative **Ge**ometrically **Co**nstra**in**ed framework that safely enhances existing VLMs with external knowledge for improved hierarchical understanding, without additional training. By projecting knowledge into the null-space of a query concept's feature space, *GeCoin* mathematically guarantees the preservation of general knowledge while integrating specialized information. 
+To address this, we introduce **InCoe** (**In**trinsic Semantic **Co**nsistency **E**nhancement), a training-free framework that enhances granularity robustness without additional training. By distilling universal core semantics to mitigate granularity conflicts and performing cross-modal debiasing with pre-computed priors, InCoe achieves robust and consistent representation alignment across all granularity levels. 
 
-Extensive experiments across large-scale benchmarks, diverse VLMs (*e.g.*, CLIP, SigLip 2), and knowledge from various LLMs (*e.g.*, GPT-3.5, Claude-3, Gemini-Pro) show that *GeCoin* boosts performance by an average of **3.9%** over the strongest baseline—crucially eradicating performance collapse on general concepts.
+Extensive experiments on four benchmarks show InCoe not only resolves the performance degradation on general concepts but also consistently outperforms state-of-the-art methods, achieving up to **15.5%** relative improvements in mAP50 over SHiNe.
 
 ---
 
 ## 🌟 Key Features
 
 - **🎯 Training-Free Framework**: No additional training required, directly applicable to existing VLMs
-- **🔒 Geometric Preservation**: Mathematically guaranteed preservation of original semantic structure
-- **🚀 Broad Compatibility**: Works with multiple VLMs (CLIP, SigLip) and OvOD detectors (Detic, CoDet, VLDet, LLM-Det)
+- **🧠 Conceptual Core Distillation (CCD)**: Extracts universal semantic features using sparse optimization to filter noise and conflicts
+- **🔄 Cross-Modal Debiasing (CMD)**: Calibrates both text and visual representations to mitigate pre-training biases
+- **📝 Intrinsic Text Debiasing (ITD)**: Eliminates granularity-specific biases in text representations
+- **👁️ Prior-Guided Vision Debiasing (PVD)**: Calibrates visual features using pre-computed priors from large-scale images
+- **🚀 Broad Compatibility**: Works with CLIP and multiple OvOD detectors (Detic, CoDet, VLDet, LLM-Det)
 - **🌍 Multi-Dataset Support**: Validated on iNatLoc, FSOD, COCO, LVIS, and ImageNet-1k
 - **⚡ High Efficiency**: Maintains competitive speed while improving accuracy
-- **🔧 Flexible Knowledge Sources**: Supports both hierarchical and fine-grained knowledge from multiple LLMs
 
 ---
 
@@ -49,12 +50,12 @@ Extensive experiments across large-scale benchmarks, diverse VLMs (*e.g.*, CLIP,
 
 ```shell script
 # Clone this repository
-git clone https://github.com/anonymous/GeCoin.git --recurse-submodules
-cd GeCoin
+git clone https://github.com/anonymous/InCoe.git --recurse-submodules
+cd InCoe
 
 # Create conda environment from yml file
-conda env create -f GeCoin.yml
-conda activate GeCoin
+conda env create -f InCoe.yml
+conda activate InCoe
 
 # Install Detectron2 (follow official instructions)
 cd ..
@@ -78,7 +79,7 @@ export OPENAI_API_KEY=YOUR_OpenAI_Key
 ## 📂 Data and Model Preparation
 
 ### Pre-trained Models
-GeCoin is training-free and works with off-the-shelf OvOD models. Download the models from:
+InCoe is training-free and works with off-the-shelf OvOD models. Download the models from:
 - **Detic**: [Official Repository](https://github.com/facebookresearch/Detic)
 - **VLDet**: [Official Repository](https://github.com/clin1223/VLDet)  
 - **CoDet**: [Official Repository](https://github.com/CVMI-Lab/CoDet)
@@ -87,7 +88,7 @@ GeCoin is training-free and works with off-the-shelf OvOD models. Download the m
 Organize the models under `models/` directory (or use soft links via `ln -s`):
 
 ```shell script
-GeCoin/
+InCoe/
 └── models/
     ├── codet/
     │   ├── CoDet_OVLVIS_R5021k_4x_ft4x.pth
@@ -135,7 +136,7 @@ Download and organize datasets under `datasets/` directory:
 - **ImageNet-1k Val**: [Download Link](https://drive.google.com/file/d/11cqx0wXjijnHyOXx7Coo2w1KfPVRuyL2/view) (6.2 GB)
 
 ```shell script
-GeCoin/
+InCoe/
 └── datasets/
     ├── inat/
     ├── fsod/
@@ -146,44 +147,54 @@ GeCoin/
 
 ## 🚀 Quick Start
 
-### Example: GeCoin Feature Generation
+### Example: InCoe Feature Generation
 
-Here's how to use our core **build_inat_fsod_aggr_w_llm_detail_GeCoin_inat.py** script for iNatLoc dataset:
+Here's how to use our core **build_inat_fsod_aggr_w_llm_detail_InCoe_inat.py** script for iNatLoc dataset:
 
 ```shell script
-# Navigate to GeCoin core directory
-cd GeCoin/
+# Navigate to InCoe core directory
+cd InCoe/
 
-# Basic usage - Generate GeCoin features for iNat dataset
-python build_inat_fsod_aggr_w_llm_detail_GeCoin_inat.py \
-    --mode gecoin \
+# Basic usage - Generate InCoe features with traditional bias correction
+python build_inat_fsod_aggr_w_llm_detail_InCoe_inat.py \
     --dataset inat \
     --model_type clip \
-    --save_dir ./results/inat_gecoin \
+    --save_dir ./results/inat_InCoe \
     --device cuda \
+    --bias_correction traditional \
     --k 5
 
-# Advanced usage with efficiency analysis
-python build_inat_fsod_aggr_w_llm_detail_GeCoin_inat.py \
-    --mode efficiency \
+# Using Prior-Guided Vision Debiasing (PVD)
+python build_inat_fsod_aggr_w_llm_detail_InCoe_inat.py \
     --dataset inat \
     --model_type clip \
-    --num_runs 5 \
-    --save_dir ./efficiency_results
+    --save_dir ./results/inat_pvd \
+    --device cuda \
+    --bias_correction pvd \
+    --k 5
 
-# Real benchmark analysis
-python build_inat_fsod_aggr_w_llm_detail_GeCoin_inat.py \
-    --mode benchmark \
+# Enhanced PVD with additional calibration
+python build_inat_fsod_aggr_w_llm_detail_InCoe_inat.py \
     --dataset inat \
-    --model_type siglip \
-    --num_runs 3 \
-    --save_dir ./benchmark_results
+    --model_type clip \
+    --save_dir ./results/inat_pvd_enhanced \
+    --device cuda \
+    --bias_correction pvd_enhanced \
+    --k 5
+
+# Zero-shot classification on BREEDS/ImageNet with calibration
+cd InCoe_cls/
+python zeroshot_breeds_InCoe.py \
+    --calibration_method pvd \
+    --save_calibrated_features \
+    --device cuda
 ```
 
 **Key Parameters:**
-- `--mode`: Operation mode (`gecoin`, `efficiency`, `benchmark`)
 - `--dataset`: Dataset name (`inat`, `fsod`, `coco`, `lvis`)
-- `--model_type`: VLM type (`clip`, `siglip`)
+- `--model_type`: VLM type (`clip`)
+- `--bias_correction`: Calibration method (`traditional`, `pvd`, `pvd_enhanced`)
+- `--calibration_method`: For classification (`traditional`, `pvd`, `pvd_enhanced`, `none`)
 - `--k`: Number of knowledge sentences to inject
 - `--device`: Computing device (`cuda`, `cpu`)
 
@@ -230,71 +241,19 @@ bash scripts_local/VLDet/inat/GeCoin_llm/inat_vldet_SwinB_GeCoin_llm.sh
 
 ---
 
-## 📊 Key Results
-
-### Performance Comparison on iNatLoc
-
-| Method | L1 (General) | L6 (Specific) | Average | ΔL1 |
-|--------|--------------|---------------|---------|-----|
-| Detic (Baseline) | 64.4 | 60.2 | 65.2 | - |
-| SHiNe | 62.1 | 82.7 | 76.8 | **-2.3** ⚠️ |
-| **GeCoin (Ours)** | **67.5** | **85.0** | **79.9** | **+3.1** ✅ |
-
-### Cross-Dataset Generalization
-
-| Dataset | Baseline | SHiNe | GeCoin | Improvement |
-|---------|----------|-------|--------|-------------|
-| iNatLoc | 65.2 | 76.8 | **79.9** | **+3.1** |
-| FSOD | 43.3 | 45.8 | **47.6** | **+1.8** |
-| ImageNet-1k | 57.8 | 64.1 | **68.6** | **+4.5** |
-
-### Cross-Detector Performance (iNatLoc + FSOD)
-
-| Detector | Baseline | SHiNe | GeCoin | Improvement |
-|----------|----------|-------|--------|-------------|
-| Detic | 54.3 | 56.7 | **59.1** | **+2.4** |
-| CoDet | 32.1 | 35.6 | **39.6** | **+4.0** |
-| LLM-Det | 54.8 | 58.3 | **61.2** | **+2.9** |
-
-### Robustness to LLM Noise
-
-| LLM Source | Clean Data | +20% Noise | Performance Drop |
-|------------|------------|------------|------------------|
-| GPT-3.5 | SHiNe: 46.5 / **GeCoin: 51.4** | SHiNe: 43.0 / **GeCoin: 49.5** | SHiNe: -3.5 / **GeCoin: -1.9** |
-| Claude-3 | SHiNe: 47.8 / **GeCoin: 52.0** | SHiNe: 43.9 / **GeCoin: 50.4** | SHiNe: -3.9 / **GeCoin: -1.6** |
-
----
-
-## 🔬 Technical Details
-
-### Core Algorithm: Null-Space Projection
-
-GeCoin implements geometrically constrained knowledge injection through:
-
-1. **Protected Knowledge Construction**: Form matrix **K₀** from query concept and sub-concepts
-2. **Null-Space Computation**: Apply SVD to get projection matrix **P_q**
-3. **Knowledge Purification**: Project external knowledge **ΔK** to null-space: **ΔK^⊥**
-4. **Safe Injection**: Update feature as **ℓ″_q = ℓ_q + ΔK^⊥**
-
-### Mathematical Guarantee
-
-The null-space projection ensures:
-```
-⟨ℓ″_q, ℓ_q⟩ = ⟨ℓ_q + ΔK^⊥, ℓ_q⟩ = ‖ℓ_q‖²
-```
-
-This preserves the core semantic direction while integrating new knowledge.
-
----
-
 ## 🏗️ Project Structure
 
 ```
-GeCoin/
-├── GeCoin/                          # Core GeCoin algorithms
-│   ├── build_inat_fsod_aggr_w_llm_detail_GeCoin_inat.py  # Main example script
+InCoe/
+├── InCoe/                          # Core InCoe algorithms
+│   ├── build_inat_fsod_aggr_w_llm_detail_InCoe_inat.py  # Main detection script
 │   ├── plant_*_hrchy_tree.py        # Hierarchy construction
 │   └── tools/                       # Utility functions
+├── InCoe_cls/                       # Zero-shot classification
+│   └── zeroshot_breeds_InCoe.py     # BREEDS/ImageNet classification
+├── utils/                           # Core InCoe modules
+│   ├── prior_guided_vision_debiasing.py  # PVD implementation
+│   └── conceptual_core_distiller.py      # CCD implementation (if separate)
 ├── scripts_local/                   # Experiment scripts
 │   ├── Detic/                       # Detic detector scripts
 │   ├── CoDet/                       # CoDet detector scripts
@@ -305,6 +264,8 @@ GeCoin/
 ├── datasets/                        # Dataset directory
 ├── models/                          # Pre-trained models
 ├── nexus/                           # Generated features cache
+├── cache/                           # PVD prior statistics cache
+│   └── pvd_priors/                  # Cached visual priors
 └── visualize*/                      # Visualization tools
 ```
 
@@ -367,8 +328,8 @@ python visualize/performance_plots.py --results_dir ./results --save_path ./figu
 If you find our work useful for your research, please cite our paper:
 
 ```bibtex
-@inproceedings{anonymous2026gecoin,
-  title={Injection without Distortion: Geometrically Constrained Knowledge Enhancement for Vision-Language Models},
+@inproceedings{anonymous2026InCoe,
+  title={Intrinsic Semantic Consistency Enhancement for Robust Hierarchical Understanding in VLMs},
   author={Anonymous AAAI-26 Submission},
   booktitle={Proceedings of the 40th AAAI Conference on Artificial Intelligence},
   year={2026}
@@ -395,23 +356,7 @@ GeCoin is built upon the awesome works:
 
 We sincerely thank them for their contributions to the research community.
 
----
-
-## ❓ FAQ
-
-**Q: Can GeCoin work with custom VLMs?**
-A: Yes! GeCoin is designed to be model-agnostic. You can adapt it to any VLM that produces feature embeddings.
-
-**Q: How much computational overhead does GeCoin add?**
-A: GeCoin adds minimal overhead (~2-5% inference time) since null-space projections are computed offline and cached.
-
-**Q: Can I use GeCoin without LLM-generated knowledge?**
-A: Absolutely! GeCoin also works with manual hierarchies, WordNet, or any structured knowledge source.
-
-**Q: Is GeCoin suitable for real-time applications?**
-A: Yes, once features are pre-computed, GeCoin operates at the same speed as baseline detectors.
-
----
+--
 
 <p align="center">
   <strong>🌟 Star this repo if you find it helpful! 🌟</strong>

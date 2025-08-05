@@ -75,3 +75,26 @@ _darcs
 #/models
 /snippet
 /wandb/ 
+
+
+# Large generated features (don't upload)
+cache/
+output_experiments/
+
+# Temporary scripts and logs
+replace_*.py
+replace_*.log
+*.log
+
+# Datasets and models
+datasets/
+models/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE files
+.vscode/
+.idea/
